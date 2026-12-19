@@ -122,3 +122,5 @@ This is a **working prototype/demo**, not a production payment product:
 - [Investor Documentation](./VID_Investor_Documentation.md)
 - [Investor Presentation](./VID_Investor_Presentation.md)
 - [Technical Specification](./VID_Technical_Specification.md)
+
+Built by [Praneeth Gandi](https://github.com/gandipraneeth).

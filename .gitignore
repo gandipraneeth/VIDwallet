@@ -1,6 +1,61 @@
-node_modules
-dist
-.DS_Store
+# Dependencies
+node_modules/
+.npm/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.turbo/
 server/public
 vite.config.ts.*
+
+# Environment variables (never commit real secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archives
 *.tar.gz
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+*.sublime*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Replit specific
+.replit
+.breakpoints
+replit.nix
+.cache/
+.config/
+.upm/
+
+# Database files
+*.sqlite
+*.db
+
+# Generated files
+.vercel
+
+# Local cross-browser screenshot captures (not part of the app)
+compat/

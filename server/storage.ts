@@ -20,6 +20,31 @@ import {
 } from "@shared/schema";
 import { db, hasDatabase } from "./db";
 import { eq, and, or, gt, gte, desc, sql } from "drizzle-orm";
+import { resolveSeedPasswordHash } from "./password";
+import {
+  seedUser,
+  seedContacts,
+  SEED_BILL_CATEGORIES,
+  SEED_MERCHANTS,
+  seedOffers,
+  seedTransactions,
+} from "@shared/seed-data";
+
+export class InsufficientFundsError extends Error {
+  constructor(message = "Insufficient funds") {
+    super(message);
+    this.name = "InsufficientFundsError";
+  }
+}
+
+export class UserNotFoundError extends Error {
+  constructor(message = "User not found") {
+    super(message);
+    this.name = "UserNotFoundError";
+  }
+}
+
+const roundMoney = (value: number) => Math.round(value * 100) / 100;
 
 export interface IStorage {
   // User methods
@@ -34,6 +59,12 @@ export interface IStorage {
   getTransaction(id: number): Promise<Transaction | undefined>;
   getTransactionsByUserId(userId: number): Promise<Transaction[]>;
   createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  /**
+   * Create a transaction and update the user's wallet balance atomically.
+   * Debits are rejected with InsufficientFundsError when the balance
+   * cannot cover them; unknown users raise UserNotFoundError.
+   */
+  createTransactionWithBalance(transaction: InsertTransaction): Promise<Transaction>;
   
   // Merchant methods
   getMerchant(id: number): Promise<Merchant | undefined>;
@@ -88,156 +119,19 @@ export class MemStorage implements IStorage {
   }
   
   private initializeData() {
-    // Create default user
-    const defaultUser: InsertUser = {
-      username: "john_doe",
-      password: "password123",
-      name: "John Doe",
-      upiId: "john@vididigi",
-      avatar: "https://randomuser.me/api/portraits/men/75.jpg",
-      isVerified: true,
-      walletBalance: 2450.75,
-      isPrimeMember: true,
-      rewardPoints: 245,
-      city: "New York",
-    };
-    this.createUser(defaultUser);
-    
-    // Create some contacts
-    const contacts = [
-      {
-        userId: 1,
-        name: "Michael Johnson",
-        upiId: "michael@vididigi",
-        avatar: "https://randomuser.me/api/portraits/men/32.jpg",
-      },
-      {
-        userId: 1,
-        name: "Sarah Williams",
-        upiId: "sarah@vididigi",
-        avatar: "https://randomuser.me/api/portraits/women/44.jpg",
-      },
-      {
-        userId: 1,
-        name: "David Thompson",
-        upiId: "david@vididigi",
-        avatar: "https://randomuser.me/api/portraits/men/67.jpg",
-      },
-    ];
-    
-    contacts.forEach(contact => this.createContact(contact));
-    
-    // Create bill categories
-    const categories = [
-      { name: "Mobile", icon: "ri-smartphone-line", color: "blue" },
-      { name: "Electricity", icon: "ri-lightbulb-line", color: "yellow" },
-      { name: "DTH", icon: "ri-tv-line", color: "red" },
-      { name: "Credit Card", icon: "ri-bank-card-line", color: "green" },
-      { name: "Broadband", icon: "ri-wifi-line", color: "purple" },
-      { name: "Gas", icon: "ri-gas-station-line", color: "pink" },
-      { name: "Water", icon: "ri-water-flash-line", color: "indigo" },
-      { name: "More", icon: "ri-more-line", color: "gray" },
-    ];
-    
-    categories.forEach(category => this.createBillCategory(category));
-    
-    // Create merchants
-    const merchants = [
-      {
-        name: "Starbucks",
-        category: "Coffee Shop",
-        description: "Special offer: 15% cashback on VID payments",
-        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=640&q=80",
-        rating: 4.2,
-        distance: "0.8 mi",
-        offer: "15% off",
-        isOpen: true,
-        upiId: "starbucks@vididigi",
-      },
-      {
-        name: "Whole Foods",
-        category: "Grocery",
-        description: "5% cashback on grocery purchases above $100",
-        image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-1.2.1&auto=format&fit=crop&w=640&q=80",
-        rating: 4.5,
-        distance: "1.2 mi",
-        offer: "5% cashback",
-        isOpen: true,
-        upiId: "wholefoods@vididigi",
-      },
-    ];
-    
-    merchants.forEach(merchant => this.createMerchant(merchant));
-    
-    // Create offers
-    const offers = [
-      {
-        title: "20% Cashback",
-        description: "On Movie Tickets",
-        image: "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=640&q=80",
-        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
-      },
-      {
-        title: "$10 Off",
-        description: "On Food Delivery",
-        image: "https://images.unsplash.com/photo-1559087867-ce4c91325525?ixlib=rb-1.2.1&auto=format&fit=crop&w=640&q=80",
-        expiresAt: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000), // 15 days from now
-      },
-      {
-        title: "Spring Offer",
-        description: "Earn 5x Rewards",
-        image: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=640&q=80",
-        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
-      },
-    ];
-    
-    offers.forEach(offer => this.createOffer(offer));
-    
-    // Create transactions
-    const todayDate = new Date();
-    const yesterdayDate = new Date(todayDate);
-    yesterdayDate.setDate(todayDate.getDate() - 1);
-    
-    const transactions = [
-      {
-        userId: 1,
-        type: "credit",
-        amount: 250,
-        title: "Received from Sarah",
-        note: "Dinner split",
-        upiId: "sarah@vididigi",
-        timestamp: new Date(todayDate.setHours(14, 34, 0, 0)),
-      },
-      {
-        userId: 1,
-        type: "debit",
-        amount: 48,
-        title: "Paid to Starbucks",
-        note: "Coffee & pastry",
-        upiId: "starbucks@vididigi",
-        timestamp: new Date(todayDate.setHours(10, 15, 0, 0)),
-      },
-      {
-        userId: 1,
-        type: "debit",
-        amount: 145,
-        title: "Electricity Bill",
-        note: "Bill payment - April",
-        upiId: "conedison@vididigi",
-        timestamp: new Date(yesterdayDate.setHours(17, 20, 0, 0)),
-      },
-      {
-        userId: 1,
-        type: "debit",
-        amount: 65,
-        title: "Mobile Plan",
-        note: "Monthly subscription",
-        upiId: "verizon@vididigi",
-        timestamp: new Date(yesterdayDate.setHours(9, 10, 0, 0)),
-      },
-    ];
-    
-    transactions.forEach(tx => this.createTransaction(tx));
+    // Shared seed data (shared/seed-data.ts) — identical to the
+    // PostgreSQL seed. The demo password is stored only as a scrypt
+    // hash; see server/password.ts. In-memory seeding never refuses
+    // to boot (the data is ephemeral demo data), but the generated
+    // password is only printed outside production.
+    const passwordHash = resolveSeedPasswordHash({ refuseInProduction: false });
+    this.createUser(seedUser(passwordHash));
+
+    seedContacts(1).forEach((contact) => this.createContact(contact));
+    SEED_BILL_CATEGORIES.forEach((category) => this.createBillCategory(category));
+    SEED_MERCHANTS.forEach((merchant) => this.createMerchant(merchant));
+    seedOffers().forEach((offer) => this.createOffer(offer));
+    seedTransactions(1).forEach((tx) => this.createTransaction(tx));
   }
 
   // User methods
@@ -317,7 +211,30 @@ export class MemStorage implements IStorage {
     this.transactions.set(id, transaction);
     return transaction;
   }
-  
+
+  async createTransactionWithBalance(insertTx: InsertTransaction): Promise<Transaction> {
+    // Check-and-update happens synchronously (no awaits in between), so
+    // concurrent requests cannot interleave between the funds check and
+    // the balance update — the in-memory equivalent of a DB transaction.
+    const user = this.users.get(insertTx.userId);
+    if (!user) {
+      throw new UserNotFoundError(`User ${insertTx.userId} not found`);
+    }
+    const amount = roundMoney(insertTx.amount);
+    const balance = roundMoney(user.walletBalance ?? 0);
+    if (insertTx.type === "debit" && amount > balance) {
+      throw new InsufficientFundsError(
+        `Insufficient funds: debit of ${amount} exceeds balance ${balance}`,
+      );
+    }
+    const newBalance = roundMoney(
+      insertTx.type === "credit" ? balance + amount : balance - amount,
+    );
+    const transaction = await this.createTransaction({ ...insertTx, amount });
+    this.users.set(user.id, { ...user, walletBalance: newBalance });
+    return transaction;
+  }
+
   // Merchant methods
   async getMerchant(id: number): Promise<Merchant | undefined> {
     return this.merchants.get(id);
@@ -473,6 +390,39 @@ export class DatabaseStorage implements IStorage {
   async createTransaction(insertTx: InsertTransaction): Promise<Transaction> {
     const [transaction] = await db.insert(transactions).values(insertTx).returning();
     return transaction;
+  }
+
+  async createTransactionWithBalance(insertTx: InsertTransaction): Promise<Transaction> {
+    const amount = roundMoney(insertTx.amount);
+    return await db.transaction(async (tx) => {
+      // Lock the user row so concurrent debits serialize on the balance.
+      const [user] = await tx
+        .select()
+        .from(users)
+        .where(eq(users.id, insertTx.userId))
+        .for("update");
+      if (!user) {
+        throw new UserNotFoundError(`User ${insertTx.userId} not found`);
+      }
+      const balance = roundMoney(user.walletBalance ?? 0);
+      if (insertTx.type === "debit" && amount > balance) {
+        throw new InsufficientFundsError(
+          `Insufficient funds: debit of ${amount} exceeds balance ${balance}`,
+        );
+      }
+      const newBalance = roundMoney(
+        insertTx.type === "credit" ? balance + amount : balance - amount,
+      );
+      const [transaction] = await tx
+        .insert(transactions)
+        .values({ ...insertTx, amount })
+        .returning();
+      await tx
+        .update(users)
+        .set({ walletBalance: newBalance })
+        .where(eq(users.id, user.id));
+      return transaction;
+    });
   }
   
   // Merchant methods

@@ -61,8 +61,7 @@ export default function Register() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 800));
       
-      // In a real app, this would call a registration API
-      console.log("Registering with:", values);
+      // Demo only: no registration API is wired up yet.
       
       // Success notification
       toast({
@@ -92,8 +91,7 @@ export default function Register() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 800));
       
-      // In a real app, this would trigger Google OAuth
-      console.log("Signing up with Google");
+      // Demo only: no OAuth flow is wired up yet.
       
       // Success notification
       toast({

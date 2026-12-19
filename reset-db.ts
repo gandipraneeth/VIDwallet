@@ -1,12 +1,5 @@
-import { db, hasDatabase } from './server/db';
-
-if (!hasDatabase) {
-  console.error(
-    'DATABASE_URL is not set — nothing to reset. ' +
-      'Set DATABASE_URL (see .env.example) to reset a real PostgreSQL database.',
-  );
-  process.exit(1);
-}
+import "dotenv/config";
+import { db, hasDatabase, pool } from "./server/db";
 import {
   users,
   contacts,
@@ -14,29 +7,39 @@ import {
   merchants,
   offers,
   transactions,
-} from '@shared/schema';
+} from "@shared/schema";
+import { seedDatabase } from "./server/seed-db";
 
-// Reset and reseed the database
 async function resetAndSeed() {
-  console.log('Clearing existing data...');
-
-  try {
-    // Delete all existing data in reverse order of dependencies
-    await db.delete(transactions);
-    await db.delete(offers);
-    await db.delete(merchants);
-    await db.delete(billCategories);
-    await db.delete(contacts);
-    await db.delete(users);
-
-    console.log('All tables cleared successfully');
-    
-    // Run the seed script
-    await import('./server/seed-db');
-  } catch (error) {
-    console.error('Error resetting and seeding database:', error);
+  if (!hasDatabase) {
+    throw new Error(
+      "DATABASE_URL is not set — nothing to reset. " +
+        "Set DATABASE_URL (see .env.example) to reset a real PostgreSQL database.",
+    );
   }
+
+  console.log("Clearing existing data...");
+  await db.transaction(async (tx) => {
+    // Delete in reverse order of dependencies.
+    await tx.delete(transactions);
+    await tx.delete(offers);
+    await tx.delete(merchants);
+    await tx.delete(billCategories);
+    await tx.delete(contacts);
+    await tx.delete(users);
+  });
+  console.log("All tables cleared successfully");
+
+  await seedDatabase();
 }
 
-// Run the function
-resetAndSeed().catch(console.error);
+resetAndSeed()
+  .then(async () => {
+    await pool?.end();
+    process.exit(0);
+  })
+  .catch(async (error) => {
+    console.error("Error resetting and seeding database:", error);
+    await pool?.end().catch(() => undefined);
+    process.exit(1);
+  });

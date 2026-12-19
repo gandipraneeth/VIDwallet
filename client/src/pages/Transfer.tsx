@@ -1,10 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { useTransaction } from "@/context/TransactionContext";
 import AppHeader from "@/components/AppHeader";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import TransferMoneyModalNew from "@/components/TransferMoneyModalNew";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface Contact {
   id: number;
@@ -78,16 +80,30 @@ const TransferOption = ({
 };
 
 // Contact component with animation
-const ContactItem = ({ contact, onSend, onTransfer }: { 
-  contact: Contact; 
+const ContactItem = ({ contact, onSend, onTransfer, sending }: {
+  contact: Contact;
   onSend: () => void;
   onTransfer: (amount: number) => void;
+  sending: boolean;
 }) => {
-  // This would be a random amount between $5-50 for demo purposes
+  const [amount, setAmount] = useState("");
+  const [showAmount, setShowAmount] = useState(false);
+
+  // Quick Send asks for an explicit amount, then posts it to the API —
+  // the amount is always entered by the user, never generated.
   const handleQuickSend = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const amount = Math.floor(Math.random() * 45) + 5;
-    onTransfer(amount);
+    if (!showAmount) {
+      setShowAmount(true);
+      return;
+    }
+    const value = Number(amount);
+    if (!Number.isFinite(value) || value <= 0) {
+      return;
+    }
+    onTransfer(value);
+    setAmount("");
+    setShowAmount(false);
   };
 
   return (
@@ -100,14 +116,29 @@ const ContactItem = ({ contact, onSend, onTransfer }: {
         <p className="text-sm font-medium text-gray-600 break-all">{contact.upiId}</p>
       </div>
       <div className="flex items-center space-x-2">
-        <motion.button 
+        {showAmount && (
+          <input
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.01"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            placeholder="Amount"
+            aria-label={`Amount to send to ${contact.name}`}
+            className="w-24 min-h-11 rounded-full border border-gray-300 px-3 text-sm text-gray-900"
+          />
+        )}
+        <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={handleQuickSend}
-          className="px-4 py-2 min-h-11 whitespace-nowrap rounded-full bg-green-100 text-green-600 text-sm font-semibold shadow-sm"
+          disabled={sending || (showAmount && !(Number(amount) > 0))}
+          className="px-4 py-2 min-h-11 whitespace-nowrap rounded-full bg-green-100 text-green-600 text-sm font-semibold shadow-sm disabled:opacity-50"
         >
-          Quick Send
+          {sending ? "Sending…" : showAmount ? "Send" : "Quick Send"}
         </motion.button>
-        <motion.button 
+        <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={onSend}
           className="w-11 h-11 shrink-0 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shadow-sm" aria-label={`Send money to ${contact.name}`}
@@ -122,12 +153,21 @@ const ContactItem = ({ contact, onSend, onTransfer }: {
 export default function Transfer() {
   const [, setLocation] = useLocation();
   const { showConfirmation } = useTransaction();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null);
-  
+  const [sendingContactId, setSendingContactId] = useState<number | null>(null);
+
   // Fetch recent contacts
   const { data: recentContacts = [] as Contact[] } = useQuery<Contact[]>({
     queryKey: ["/api/contacts/recent"],
+    staleTime: 60000,
+  });
+
+  // The API serves a single demo user; transfers debit that user.
+  const { data: profile } = useQuery<{ id: number }>({
+    queryKey: ["/api/user/profile"],
     staleTime: 60000,
   });
 
@@ -141,13 +181,41 @@ export default function Transfer() {
     console.log("Opening modal with contact:", contact);
   };
   
-  const handleQuickTransfer = (amount: number, contact: Contact) => {
-    // Here we would normally make an API call to transfer money
-    // For demo purposes, we'll just show the confirmation animation
-    showConfirmation(amount, "transfer", `Sent $${amount} to ${contact.name}`);
-    
-    // In a real app, you'd add API call here
-    // After successful API response, you'd trigger the confirmation
+  const handleQuickTransfer = async (amount: number, contact: Contact) => {
+    if (!profile?.id) {
+      toast({
+        title: "Transfer unavailable",
+        description: "Could not load the demo user profile. Please try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setSendingContactId(contact.id);
+    try {
+      // Demo ledger transfer: records a debit via the API (no real
+      // payment rails are connected — see README "Honest status").
+      await apiRequest("POST", "/api/transactions", {
+        userId: profile.id,
+        type: "debit",
+        amount,
+        title: `Sent to ${contact.name}`,
+        upiId: contact.upiId,
+      });
+      await queryClient.invalidateQueries({ queryKey: ["/api/wallet"] });
+      await queryClient.invalidateQueries({ queryKey: ["/api/transactions"] });
+      showConfirmation(amount, "transfer", `Sent $${amount} to ${contact.name}`);
+    } catch (error) {
+      toast({
+        title: "Transfer failed",
+        description:
+          error instanceof Error && error.message.includes("Insufficient funds")
+            ? "Insufficient funds for this amount."
+            : "The transfer could not be completed. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSendingContactId(null);
+    }
   };
 
   // Transfer method handlers
@@ -253,6 +321,7 @@ export default function Transfer() {
                 contact={contact}
                 onSend={() => handleSendMoney(contact)}
                 onTransfer={(amount) => handleQuickTransfer(amount, contact)}
+                sending={sendingContactId === contact.id}
               />
             ))
           ) : (

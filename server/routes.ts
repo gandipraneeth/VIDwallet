@@ -1,19 +1,42 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
-import { hasDatabase } from "./db";
+import { storage, InsufficientFundsError, UserNotFoundError } from "./storage";
+import { hasDatabase, checkDatabaseHealth } from "./db";
 import { z } from "zod";
-import { 
-  insertTransactionSchema, 
+import {
+  insertTransactionSchema,
   insertContactSchema,
-  insertOfferSchema,
-  insertMerchantSchema
 } from "@shared/schema";
 
+// POST /api/transactions payload: stricter than the raw insert schema —
+// the amount must be a positive, finite number and the type a known enum.
+const createTransactionSchema = insertTransactionSchema.extend({
+  userId: z.number().int().positive(),
+  type: z.enum(["credit", "debit"]),
+  amount: z
+    .number()
+    .finite("Amount must be a finite number")
+    .positive("Amount must be greater than 0"),
+  title: z.string().trim().min(1, "Title is required"),
+});
+
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Health check (also reports which storage backend is active)
-  app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, storage: hasDatabase ? "postgres" : "memory" });
+  // Health check: reports the active storage backend, and when
+  // PostgreSQL is configured, actually probes it (timed SELECT 1).
+  // A configured-but-unreachable database returns 503.
+  app.get("/api/health", async (_req, res) => {
+    if (!hasDatabase) {
+      return res.json({ ok: true, storage: "memory" });
+    }
+    const healthy = await checkDatabaseHealth();
+    if (!healthy) {
+      return res.status(503).json({
+        ok: false,
+        storage: "postgres",
+        message: "Database is configured but unreachable",
+      });
+    }
+    return res.json({ ok: true, storage: "postgres" });
   });
 
   // API routes
@@ -161,25 +184,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Post endpoints
   app.post("/api/transactions", async (req, res) => {
     try {
-      const transactionData = insertTransactionSchema.parse(req.body);
-      const transaction = await storage.createTransaction(transactionData);
-      
-      // Update wallet balance
-      const user = await storage.getUser(transactionData.userId);
-      if (user) {
-        const currentBalance = user.walletBalance || 0;
-        const newBalance = transactionData.type === "credit" 
-          ? currentBalance + transactionData.amount
-          : currentBalance - transactionData.amount;
-        
-        await storage.updateUser(user.id, { walletBalance: newBalance });
-      }
-      
+      const transactionData = createTransactionSchema.parse(req.body);
+      // Balance update + funds check happen atomically in storage.
+      const transaction = await storage.createTransactionWithBalance(transactionData);
       res.status(201).json(transaction);
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid transaction data", errors: error.errors });
       }
+      if (error instanceof InsufficientFundsError || error instanceof UserNotFoundError) {
+        return res.status(400).json({ message: error.message });
+      }
+      console.error("Error creating transaction:", error);
       res.status(500).json({ message: "Error creating transaction" });
     }
   });
@@ -195,6 +211,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.status(500).json({ message: "Error creating contact" });
     }
+  });
+
+  // Unknown API routes get a JSON 404 instead of falling through to
+  // the SPA/static catch-all.
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ message: "Not found" });
   });
 
   const httpServer = createServer(app);

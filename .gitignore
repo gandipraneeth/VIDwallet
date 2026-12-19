@@ -56,3 +56,6 @@ replit.nix
 
 # Generated files
 .vercel
+
+# Local cross-browser screenshot captures (not part of the app)
+compat/

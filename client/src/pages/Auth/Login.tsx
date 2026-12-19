@@ -47,8 +47,7 @@ export default function Login() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 800));
       
-      // In a real app, this would call an authentication API
-      console.log("Logging in with:", values);
+      // Demo only: no authentication API is wired up yet.
       
       // Success notification
       toast({
@@ -78,8 +77,7 @@ export default function Login() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 800));
       
-      // In a real app, this would trigger Google OAuth
-      console.log("Logging in with Google");
+      // Demo only: no OAuth flow is wired up yet.
       
       // Success notification
       toast({

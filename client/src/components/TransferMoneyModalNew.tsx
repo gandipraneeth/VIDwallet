@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 type Contact = {
   id: number;
@@ -27,9 +29,14 @@ export default function TransferMoneyModalNew({
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentStep, setCurrentStep] = useState<Step>('initial');
   const { toast } = useToast();
-  
-  console.log("TransferMoneyModalNew rendered with", { contact, isOpen });
-  
+  const queryClient = useQueryClient();
+
+  // The API serves a single demo user; transfers debit that user.
+  const { data: profile } = useQuery<{ id: number }>({
+    queryKey: ["/api/user/profile"],
+    staleTime: 60000,
+  });
+
   useEffect(() => {
     if (isOpen) {
       // Prevent scrolling on the background when modal is open
@@ -62,17 +69,18 @@ export default function TransferMoneyModalNew({
     }
   };
   
-  const handlePayment = () => {
+  const handlePayment = async () => {
     // Check if amount is valid
-    if (!amount || isNaN(Number(amount))) {
+    const value = Number(amount);
+    if (!amount || !Number.isFinite(value) || value <= 0) {
       toast({
         title: "Invalid amount",
-        description: "Please enter a valid amount",
+        description: "Please enter an amount greater than 0",
         variant: "destructive",
       });
       return;
     }
-    
+
     // Validate recipient info based on transfer type
     if (needsRecipientInfo() && !recipientInfo) {
       toast({
@@ -83,26 +91,54 @@ export default function TransferMoneyModalNew({
       return;
     }
 
-    // Set processing state
+    if (!profile?.id) {
+      toast({
+        title: "Transfer unavailable",
+        description: "Could not load the demo user profile. Please try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsProcessing(true);
-    
-    // Simulate API call with a delay
-    setTimeout(() => {
-      // Simulating a successful payment
+    try {
+      // Demo ledger transfer: records a debit via the API. No real
+      // payment rails are connected (see README "Honest status").
+      await apiRequest("POST", "/api/transactions", {
+        userId: profile.id,
+        type: "debit",
+        amount: value,
+        title: `Sent to ${getRecipientDisplayName()}`,
+        note: note || undefined,
+        upiId: needsRecipientInfo() ? recipientInfo : contact?.upiId,
+      });
+      await queryClient.invalidateQueries({ queryKey: ["/api/wallet"] });
+      await queryClient.invalidateQueries({ queryKey: ["/api/transactions"] });
+
       toast({
         title: "Payment Successful",
         description: `$${amount} sent to ${getRecipientDisplayName()}`,
         variant: "default",
       });
-      
+
       onClose();
-      setIsProcessing(false);
-      
+
       // Reset form
       setAmount("");
       setNote("");
       setRecipientInfo("");
-    }, 1500);
+    } catch (error) {
+      toast({
+        title: "Payment failed",
+        description:
+          error instanceof Error && error.message.includes("Insufficient funds")
+            ? "Insufficient funds for this amount."
+            : "The payment could not be completed. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsProcessing(false);
+    }
   };
   
   // Helper methods for transfer-specific functionality

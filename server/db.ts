@@ -30,3 +30,28 @@ export const pool = hasDatabase
 export const db: NeonDatabase<typeof schema> = pool
   ? drizzle(pool, { schema })
   : (null as unknown as NeonDatabase<typeof schema>);
+
+/**
+ * Probe the configured database with a timed `SELECT 1`.
+ * Returns true when PostgreSQL answers within the timeout.
+ */
+export async function checkDatabaseHealth(timeoutMs = 2000): Promise<boolean> {
+  if (!pool) return false;
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    await Promise.race([
+      pool.query("SELECT 1"),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error(`Database health check timed out after ${timeoutMs}ms`)),
+          timeoutMs,
+        );
+      }),
+    ]);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}

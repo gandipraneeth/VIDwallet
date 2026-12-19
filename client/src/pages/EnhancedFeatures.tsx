@@ -60,11 +60,11 @@ export default function EnhancedFeatures() {
             <div className="flex items-center space-x-2">
               <a 
                 href="/"
-                className="text-white p-1 mr-2 block"
+                className="text-white p-1 mr-2 inline-flex min-w-11 min-h-11 items-center justify-center" aria-label="Back to home"
               >
                 <i className="ri-arrow-left-line text-xl"></i>
               </a>
-              <h1 className="text-xl font-bold">
+              <h1 className="text-lg sm:text-xl font-bold min-w-0">
                 <i className="ri-apps-2-line mr-2"></i>
                 Enhanced Features
               </h1>
@@ -81,11 +81,11 @@ export default function EnhancedFeatures() {
       <div className="p-4">
         {/* Direct tab selection buttons - Fixed version */}
         <div className="mb-4">
-          <div className="grid grid-cols-5 gap-2 bg-gray-100 p-1 rounded-lg">
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide bg-gray-100 p-1 rounded-lg sm:grid sm:grid-cols-5">
             <Button 
               variant={activeTab === "finance" ? "default" : "ghost"} 
               onClick={() => setActiveTab("finance")}
-              className={`flex flex-col items-center h-16 ${activeTab === "finance" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
+              className={`flex flex-col items-center h-16 min-w-[72px] shrink-0 sm:min-w-0 ${activeTab === "finance" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
             >
               <i className="ri-money-dollar-circle-line text-lg"></i>
               <span className="text-xs mt-1">Finance</span>
@@ -93,7 +93,7 @@ export default function EnhancedFeatures() {
             <Button 
               variant={activeTab === "social" ? "default" : "ghost"} 
               onClick={() => setActiveTab("social")}
-              className={`flex flex-col items-center h-16 ${activeTab === "social" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
+              className={`flex flex-col items-center h-16 min-w-[72px] shrink-0 sm:min-w-0 ${activeTab === "social" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
             >
               <i className="ri-group-line text-lg"></i>
               <span className="text-xs mt-1">Social Pay</span>
@@ -101,7 +101,7 @@ export default function EnhancedFeatures() {
             <Button 
               variant={activeTab === "rewards" ? "default" : "ghost"} 
               onClick={() => setActiveTab("rewards")}
-              className={`flex flex-col items-center h-16 ${activeTab === "rewards" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
+              className={`flex flex-col items-center h-16 min-w-[72px] shrink-0 sm:min-w-0 ${activeTab === "rewards" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
             >
               <i className="ri-gift-line text-lg"></i>
               <span className="text-xs mt-1">Rewards</span>
@@ -109,7 +109,7 @@ export default function EnhancedFeatures() {
             <Button 
               variant={activeTab === "search" ? "default" : "ghost"} 
               onClick={() => setActiveTab("search")}
-              className={`flex flex-col items-center h-16 ${activeTab === "search" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
+              className={`flex flex-col items-center h-16 min-w-[72px] shrink-0 sm:min-w-0 ${activeTab === "search" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
             >
               <i className="ri-search-line text-lg"></i>
               <span className="text-xs mt-1">Search</span>
@@ -117,7 +117,7 @@ export default function EnhancedFeatures() {
             <Button 
               variant={activeTab === "features" ? "default" : "ghost"} 
               onClick={() => setActiveTab("features")}
-              className={`flex flex-col items-center h-16 ${activeTab === "features" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
+              className={`flex flex-col items-center h-16 min-w-[72px] shrink-0 sm:min-w-0 ${activeTab === "features" ? "bg-white text-black shadow-sm" : "bg-transparent text-gray-600"}`}
             >
               <i className="ri-star-line text-lg"></i>
               <span className="text-xs mt-1">Features</span>

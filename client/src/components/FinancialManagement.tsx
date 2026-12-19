@@ -369,7 +369,7 @@ export default function FinancialManagement() {
   
   return (
     <Tabs defaultValue="expenses" className="w-full">
-      <TabsList className="grid w-full grid-cols-3 bg-gray-100 rounded-lg">
+      <TabsList className="grid w-full grid-cols-3 bg-gray-100 rounded-lg h-auto">
         <TabsTrigger value="expenses" className="rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm">
           <i className="ri-money-dollar-circle-line mr-1.5"></i>Expenses
         </TabsTrigger>

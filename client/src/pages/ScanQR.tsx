@@ -132,7 +132,7 @@ export default function ScanQR() {
           <p>Scan any QR code to pay</p>
         </div>
         
-        <div className="w-64 h-64 border-2 border-white rounded-lg relative my-6 overflow-hidden">
+        <div className="w-64 h-64 max-w-[85vw] max-h-[85vw] aspect-square border-2 border-white rounded-lg relative my-6 overflow-hidden">
           {/* Scanner corners */}
           <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white"></div>
           <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white"></div>
@@ -154,13 +154,13 @@ export default function ScanQR() {
         <div className="p-4 text-center">
           <button 
             onClick={handleUploadQR}
-            className="bg-white text-black px-4 py-2 rounded-lg font-medium"
+            className="bg-white text-black px-4 py-2 min-h-11 rounded-lg font-medium"
           >
             <i className="ri-image-line mr-1"></i> Upload QR Code
           </button>
         </div>
         
-        <div className="mt-auto w-full p-4 text-white">
+        <div className="mt-auto w-full max-w-md p-4 text-white">
           <p className="text-center text-sm mb-4">Or enter UPI ID manually</p>
           <div className="relative">
             <input 
@@ -168,11 +168,11 @@ export default function ScanQR() {
               placeholder="Enter UPI ID or mobile number" 
               value={upiId}
               onChange={(e) => setUpiId(e.target.value)}
-              className="w-full py-3 px-4 rounded-lg text-gray-700" 
+              className="w-full py-3 px-4 pr-24 rounded-lg text-gray-700 text-base" 
             />
             <button 
               onClick={handleVerifyUPI}
-              className="absolute right-2 top-2 bg-black text-white px-3 py-1 rounded-lg text-sm"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black text-white px-3 py-2 min-h-10 rounded-lg text-sm"
             >
               Verify
             </button>

@@ -50,15 +50,15 @@ export default function AddMoneyModal({ onClose, onSuccess }: AddMoneyModalProps
   ];
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-20 flex items-center justify-center">
+    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center">
       <motion.div 
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="bg-white rounded-2xl max-w-md w-full m-4 max-h-[90vh] overflow-y-auto"
+        className="bg-white text-gray-900 rounded-2xl max-w-md w-[calc(100%-2rem)] m-4 max-h-[90vh] max-h-[90dvh] overflow-y-auto"
       >
         <div className="p-4 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white z-10">
           <h3 className="text-lg font-bold">Add Money to Wallet</h3>
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+          <button onClick={onClose} aria-label="Close" className="text-gray-500 hover:text-gray-700 min-w-11 min-h-11 inline-flex items-center justify-center">
             <i className="ri-close-line text-xl"></i>
           </button>
         </div>

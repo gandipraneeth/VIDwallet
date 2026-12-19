@@ -62,8 +62,8 @@ export default function PaymentFormScreen({ contact, onClose }: PaymentFormScree
   
   // Otherwise show the payment form
   return (
-    <div className="fixed inset-0 bg-black/50 z-20 flex items-center justify-center">
-      <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto animate-in fade-in duration-300">
+    <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center">
+      <div className="bg-white text-gray-900 rounded-2xl max-w-md w-[calc(100%-2rem)] max-h-[90vh] max-h-[90dvh] overflow-y-auto animate-in fade-in duration-300">
         <div className="p-4 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white z-10">
           <div className="flex items-center">
             <button 

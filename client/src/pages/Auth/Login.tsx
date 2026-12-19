@@ -102,7 +102,7 @@ export default function Login() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="flex flex-col min-h-screen min-h-dvh bg-gradient-to-b from-gray-50 to-white">
       <div className="flex-1 flex flex-col justify-center px-6 py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -162,7 +162,7 @@ export default function Login() {
                 <div className="text-right">
                   <a
                     href="/forgot-password"
-                    className="text-sm text-blue-600 hover:text-blue-800"
+                    className="text-sm text-blue-600 hover:text-blue-800 inline-flex min-h-11 items-center"
                     onClick={(e) => {
                       e.preventDefault();
                       toast({
@@ -247,7 +247,7 @@ export default function Login() {
               Don't have an account?{" "}
               <a
                 href="/auth/register"
-                className="font-medium text-blue-600 hover:text-blue-800"
+                className="font-medium text-blue-600 hover:text-blue-800 inline-flex min-h-11 items-center px-1"
                 onClick={(e) => {
                   e.preventDefault();
                   setLocation("/auth/register");

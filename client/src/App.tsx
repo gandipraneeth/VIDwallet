@@ -167,7 +167,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TransactionProvider>
-        <div className="max-w-md mx-auto bg-background min-h-screen flex flex-col relative">
+        <div className="w-full max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto bg-background min-h-screen min-h-dvh flex flex-col relative overflow-x-clip">
           <Router />
           {isTransferModalOpen && <TransferMoneyModal />}
         </div>

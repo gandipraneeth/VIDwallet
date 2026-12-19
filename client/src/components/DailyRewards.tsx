@@ -304,7 +304,7 @@ export default function DailyRewards() {
           )}
         </div>
         
-        <div className="grid grid-cols-7 gap-3 mt-2">
+        <div className="grid grid-cols-7 gap-1.5 sm:gap-3 mt-2">
           {rewards.map((reward) => (
             <div 
               key={reward.day}

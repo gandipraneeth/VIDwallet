@@ -200,7 +200,7 @@ export default function QuickSave() {
           <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
           
           {isLoading ? (
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-4 gap-2 min-w-0">
               {[...Array(4)].map((_, i) => (
                 <Skeleton key={i} className="h-20 rounded-lg" />
               ))}
@@ -225,7 +225,7 @@ export default function QuickSave() {
               )}
               
               {/* Category grid */}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-4 gap-2 min-w-0">
                 {categories.map((category) => (
                   <motion.button
                     key={category.id}

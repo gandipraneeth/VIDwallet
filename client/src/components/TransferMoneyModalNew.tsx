@@ -170,8 +170,8 @@ export default function TransferMoneyModalNew({
   }
   
   return (
-    <div className="fixed inset-0 bg-black/50 z-20 flex items-end justify-center">
-      <div className="bg-white rounded-t-2xl max-w-md w-full animate-in slide-in-from-bottom duration-300">
+    <div className="fixed inset-0 bg-black/50 z-[60] flex items-end justify-center">
+      <div className="bg-white text-gray-900 rounded-t-2xl max-w-md w-full max-h-[92vh] max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom duration-300">
         <div className="p-4 border-b border-gray-200 flex justify-between items-center">
           <div className="flex items-center">
             <button 

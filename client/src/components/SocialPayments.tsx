@@ -688,7 +688,7 @@ export default function SocialPayments() {
       />
       
       <Tabs defaultValue="send" className="w-full">
-        <TabsList className="grid w-full grid-cols-4 bg-gray-100 rounded-lg">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 bg-gray-100 rounded-lg h-auto">
           <TabsTrigger value="send" className="rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm">
             <i className="ri-send-plane-line mr-1.5"></i>Send
           </TabsTrigger>

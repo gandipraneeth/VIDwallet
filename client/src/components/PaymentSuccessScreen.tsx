@@ -130,7 +130,7 @@ export default function PaymentSuccessScreen({
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="bg-white rounded-2xl max-w-sm w-full mx-4 overflow-hidden"
+        className="bg-white text-gray-900 rounded-2xl max-w-sm w-[calc(100%-2rem)] mx-4 overflow-hidden"
       >
         <div className="p-4 border-b border-gray-200 flex items-center">
           <button 

@@ -21,19 +21,21 @@ function SimpleBarChart({
   
   return (
     <div style={{ height: `${height}px` }} className="w-full">
-      <div className="flex items-end h-full space-x-1">
+      <div className="flex items-end h-full gap-1 min-w-0">
         {data.map((value, index) => {
           const percentage = (value / maxValue) * 100;
           
           return (
-            <div key={index} className="flex-1 flex flex-col items-center">
-              <motion.div
-                initial={{ height: 0 }}
-                animate={{ height: `${percentage}%` }}
-                transition={{ duration: 0.7, type: "spring", damping: 25 }}
-                className="w-full rounded-t-md"
-                style={{ backgroundColor: barColor, minWidth: '8px' }}
-              />
+            <div key={index} className="flex-1 min-w-0 h-full flex flex-col items-center justify-end">
+              <div className="flex-1 w-full flex items-end">
+                <motion.div
+                  initial={{ height: 0 }}
+                  animate={{ height: `${percentage}%` }}
+                  transition={{ duration: 0.7, type: "spring", damping: 25 }}
+                  className="w-full rounded-t-md"
+                  style={{ backgroundColor: barColor, minWidth: '8px' }}
+                />
+              </div>
               <div className="text-xs mt-1 text-gray-500 w-full text-center truncate">
                 {labels[index]}
               </div>
@@ -142,15 +144,15 @@ export function SpendingInsights() {
   const chartData = getChartData();
   
   return (
-    <div className="p-4 bg-white rounded-lg shadow-sm">
+    <div className="p-4 bg-white text-gray-900 rounded-lg shadow-sm">
       <h2 className="text-xl font-bold mb-3">Spending Insights</h2>
       
-      <div className="flex space-x-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-4">
         {(['weekly', 'monthly', 'yearly'] as const).map(tab => (
           <HapticButton
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-1 rounded-full ${
+            className={`px-4 py-2 min-h-11 rounded-full ${
               activeTab === tab 
                 ? 'bg-primary-100 text-primary-600' 
                 : 'bg-gray-100 text-gray-600'
@@ -174,7 +176,7 @@ export function SpendingInsights() {
         </motion.div>
       </div>
       
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
           <h3 className="font-medium mb-2 text-center">Top Categories</h3>
           <SimplePieChart 
@@ -186,25 +188,29 @@ export function SpendingInsights() {
         <div className="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
           <h3 className="font-medium mb-2">Spending Trend</h3>
           <div className="flex items-end h-32 mt-4 space-x-4 justify-center">
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center h-full justify-end">
               <p className="text-xs mb-1 text-gray-500">Previous</p>
-              <motion.div
-                initial={{ height: 0 }}
-                animate={{ height: `${(chartData.trendData[0] / Math.max(...chartData.trendData)) * 100}%` }}
-                transition={{ duration: 0.7, type: "spring", damping: 25 }}
-                className="w-16 bg-blue-400 rounded-t-md"
-              />
+              <div className="flex-1 w-full flex items-end justify-center">
+                <motion.div
+                  initial={{ height: 0 }}
+                  animate={{ height: `${(chartData.trendData[0] / Math.max(...chartData.trendData)) * 100}%` }}
+                  transition={{ duration: 0.7, type: "spring", damping: 25 }}
+                  className="w-12 sm:w-16 bg-blue-400 rounded-t-md"
+                />
+              </div>
               <p className="text-xs mt-1">${chartData.trendData[0]}</p>
             </div>
             
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center h-full justify-end">
               <p className="text-xs mb-1 text-gray-500">Current</p>
-              <motion.div
-                initial={{ height: 0 }}
-                animate={{ height: `${(chartData.trendData[1] / Math.max(...chartData.trendData)) * 100}%` }}
-                transition={{ duration: 0.7, type: "spring", damping: 25 }}
-                className="w-16 bg-purple-400 rounded-t-md"
-              />
+              <div className="flex-1 w-full flex items-end justify-center">
+                <motion.div
+                  initial={{ height: 0 }}
+                  animate={{ height: `${(chartData.trendData[1] / Math.max(...chartData.trendData)) * 100}%` }}
+                  transition={{ duration: 0.7, type: "spring", damping: 25 }}
+                  className="w-12 sm:w-16 bg-purple-400 rounded-t-md"
+                />
+              </div>
               <p className="text-xs mt-1">${chartData.trendData[1]}</p>
             </div>
           </div>

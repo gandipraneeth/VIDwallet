@@ -61,8 +61,8 @@ export default function WalletBalanceCard({
   // Mini transaction item component
   const MiniTransactionItem = ({ transaction }: { transaction: Transaction }) => (
     <div className="flex items-center justify-between py-2 border-b border-gray-200">
-      <div className="flex items-center">
-        <div className={`w-8 h-8 rounded-full ${
+      <div className="flex items-center min-w-0">
+        <div className={`w-8 h-8 shrink-0 rounded-full ${
           transaction.type === 'credit' 
             ? 'bg-royal-emerald bg-opacity-10' 
             : 'bg-ruby-signal bg-opacity-10'
@@ -74,7 +74,7 @@ export default function WalletBalanceCard({
           } text-sm`}></i>
         </div>
         <div>
-          <p className="text-sm font-medium text-gray-800">{transaction.title}</p>
+          <p className="text-sm font-medium text-gray-800 truncate">{transaction.title}</p>
           <p className="text-xs text-gray-500">{transaction.time}</p>
         </div>
       </div>
@@ -110,10 +110,10 @@ export default function WalletBalanceCard({
         </div>
         
         <div 
-          className="flex items-center justify-between mb-4 cursor-pointer relative z-10" 
+          className="flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between mb-4 cursor-pointer relative z-10" 
           onClick={toggleTransactions}
         >
-          <div>
+          <div className="min-w-0">
             <h3 className="text-xs text-gray-500 flex items-center gap-2 mb-2">
               <span className="flex items-center">
                 <span className="inline-block w-1 h-1 rounded-full bg-sovereign-gold mr-1"></span>
@@ -131,7 +131,7 @@ export default function WalletBalanceCard({
                 ) : (
                   <div className="relative">
                     <div className="flex items-center">
-                      <span className="text-3xl font-bold tracking-tight text-white">
+                      <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white whitespace-nowrap">
                         {isHidden ? "•••••••" : formatCurrency(balance)}
                       </span>
                       <button 
@@ -139,7 +139,7 @@ export default function WalletBalanceCard({
                           e.stopPropagation();
                           setIsHidden(!isHidden);
                         }} 
-                        className="ml-2 text-white hover:text-sovereign-gold transition-colors focus:outline-none"
+                        className="ml-2 min-w-11 min-h-11 inline-flex items-center justify-center text-white hover:text-sovereign-gold transition-colors focus:outline-none"
                         aria-label={isHidden ? "Show balance" : "Hide balance"}
                       >
                         <i className={`${isHidden ? "ri-eye-line" : "ri-eye-off-line"}`}></i>
@@ -155,7 +155,7 @@ export default function WalletBalanceCard({
               e.stopPropagation();
               onAddMoney();
             }}
-            className="px-3.5 py-2 rounded-full text-xs transition-all flex items-center gap-1.5 group bg-sovereign-gold hover:bg-amber-500 shadow-sm hover:shadow-md border border-sovereign-gold"
+            className="self-start min-[480px]:self-auto px-3.5 py-2 min-h-11 rounded-full text-xs transition-all flex items-center gap-1.5 group bg-sovereign-gold hover:bg-amber-500 shadow-sm hover:shadow-md border border-sovereign-gold shrink-0"
           >
             <span className="w-4 h-4 rounded-full bg-midnight-onyx flex items-center justify-center transition-transform group-hover:scale-110">
               <i className="ri-add-line text-sovereign-gold text-[10px]"></i>
@@ -176,7 +176,7 @@ export default function WalletBalanceCard({
             
             <div className="ml-auto flex space-x-2">
               <button 
-                className="rounded-full w-7 h-7 flex items-center justify-center transition-all border border-sovereign-gold/10 group hover:border-sovereign-gold/30"
+                className="rounded-full w-11 h-11 flex items-center justify-center transition-all border border-sovereign-gold/10 group hover:border-sovereign-gold/30"
                 onClick={(e) => {
                   e.stopPropagation();
                   toggleTransactions();
@@ -191,7 +191,7 @@ export default function WalletBalanceCard({
               </button>
               
               <button 
-                className="rounded-full w-7 h-7 flex items-center justify-center transition-all border border-sovereign-gold/10 group relative hover:border-sovereign-gold/30"
+                className="rounded-full w-11 h-11 flex items-center justify-center transition-all border border-sovereign-gold/10 group relative hover:border-sovereign-gold/30"
                 onClick={(e) => {
                   e.stopPropagation();
                   setLocation("/transactions");
@@ -212,7 +212,7 @@ export default function WalletBalanceCard({
               <div className="flex space-x-2">
                 <button
                   onClick={() => setTransactionFilter("all")}
-                  className={`text-xs px-2 py-1 rounded-full transition-all border ${
+                  className={`text-xs px-3 py-1 min-h-10 rounded-full transition-all border ${
                     transactionFilter === "all" 
                       ? "bg-sovereign-gold text-white font-semibold border-sovereign-gold" 
                       : "bg-gray-100 text-gray-600 border-gray-200 hover:border-gray-300"
@@ -222,7 +222,7 @@ export default function WalletBalanceCard({
                 </button>
                 <button
                   onClick={() => setTransactionFilter("in")}
-                  className={`text-xs px-2 py-1 rounded-full transition-all border ${
+                  className={`text-xs px-3 py-1 min-h-10 rounded-full transition-all border ${
                     transactionFilter === "in" 
                       ? "bg-royal-emerald text-white font-semibold border-royal-emerald" 
                       : "bg-gray-100 text-gray-600 border-gray-200 hover:border-gray-300"
@@ -232,7 +232,7 @@ export default function WalletBalanceCard({
                 </button>
                 <button
                   onClick={() => setTransactionFilter("out")}
-                  className={`text-xs px-2 py-1 rounded-full transition-all border ${
+                  className={`text-xs px-3 py-1 min-h-10 rounded-full transition-all border ${
                     transactionFilter === "out" 
                       ? "bg-ruby-signal text-white font-semibold border-ruby-signal" 
                       : "bg-gray-100 text-gray-600 border-gray-200 hover:border-gray-300"

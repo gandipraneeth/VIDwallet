@@ -640,7 +640,7 @@ export default function RewardsLoyalty() {
   
   return (
     <Tabs defaultValue="offers" className="w-full">
-      <TabsList className="grid w-full grid-cols-3 bg-gray-100 rounded-lg">
+      <TabsList className="grid w-full grid-cols-3 bg-gray-100 rounded-lg h-auto">
         <TabsTrigger value="offers" className="rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm">
           <i className="ri-gift-line mr-1.5"></i>Offers
         </TabsTrigger>

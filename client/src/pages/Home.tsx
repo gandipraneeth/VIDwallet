@@ -31,7 +31,7 @@ const BillCategory = ({ icon, color, name }: { icon: string; color: string; name
 
 // Offer card component
 const OfferCard = ({ image, title, description }: { image: string; title: string; description: string }) => (
-  <div className="flex-shrink-0 w-72 h-36 rounded-xl overflow-hidden relative group shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+  <div className="flex-shrink-0 w-64 max-w-[85vw] sm:w-72 h-36 rounded-xl overflow-hidden relative group shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
     <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 flex flex-col justify-end">
       <Badge className="self-start mb-1 bg-sovereign-gold text-midnight-onyx hover:bg-amber-400 shadow-md">{title}</Badge>
@@ -149,14 +149,14 @@ export default function Home() {
       {/* Recharge & Pay Bills */}
       <div className="mt-8 px-4 py-5 bg-white rounded-lg mx-4">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900">Recharge & Pay Bills</h2>
-          <button className="text-sovereign-gold hover:text-amber-600 text-sm font-medium transition-colors">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 min-w-0">Recharge & Pay Bills</h2>
+          <button className="text-sovereign-gold hover:text-amber-600 text-sm font-medium transition-colors min-h-11 inline-flex items-center px-2 -mr-2 shrink-0">
             View All
           </button>
         </div>
         
         {isLoadingBillCategories ? (
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-4 md:grid-cols-8 gap-4">
             {Array(8).fill(0).map((_, index) => (
               <div key={index} className="flex flex-col items-center">
                 <Skeleton className="w-14 h-14 rounded-xl mb-2" />
@@ -165,7 +165,7 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-4 gap-y-6 gap-x-3">
+          <div className="grid grid-cols-4 md:grid-cols-8 gap-y-6 gap-x-3">
             {billCategories.map((category, index) => (
               <BillCategory
                 key={index}
@@ -192,11 +192,11 @@ export default function Home() {
         </div>
         
         <Card className="p-5 border-2 border-sovereign-gold/30 shadow-md mb-6 bg-gradient-to-br from-white to-amber-50">
-          <div className="flex items-center gap-4 mb-4">
+          <div className="flex items-center gap-4 mb-4 min-w-0">
             <div className="w-14 h-14 bg-gradient-to-br from-sovereign-gold/20 to-amber-100 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
               <i className="ri-coins-line text-sovereign-gold text-2xl"></i>
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="font-semibold text-gray-900">Save spare change automatically</h3>
               <p className="text-sm text-gray-600">Round up transactions to the nearest dollar</p>
             </div>
@@ -226,7 +226,7 @@ export default function Home() {
       <div className="mt-8 px-4 py-5 bg-white rounded-lg mx-4">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-gray-900">Offers & Rewards</h2>
-          <button className="text-sovereign-gold hover:text-amber-600 text-sm font-medium transition-colors">
+          <button className="text-sovereign-gold hover:text-amber-600 text-sm font-medium transition-colors min-h-11 inline-flex items-center px-2 -mr-2 shrink-0">
             See All
           </button>
         </div>

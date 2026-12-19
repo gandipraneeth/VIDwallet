@@ -36,7 +36,7 @@ const FilterButton = ({
       active 
         ? "bg-black text-white" 
         : "bg-gray-100 hover:bg-gray-200 text-gray-800"
-    } px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition-colors duration-200`}
+    } px-3 py-2 min-h-11 rounded-full text-sm whitespace-nowrap transition-colors duration-200 shrink-0`}
   >
     {icon && <i className={icon}></i>}
     <span>{label}</span>
@@ -72,7 +72,7 @@ const MerchantCard = ({ merchant, index }: { merchant: any; index: number }) => 
       className="cursor-pointer"
     >
       <Card className="overflow-hidden border-none shadow-md hover:shadow-lg transition-shadow duration-300">
-        <div className="h-48 relative overflow-hidden">
+        <div className="h-44 sm:h-48 relative overflow-hidden">
           <img 
             src={merchant.image} 
             alt={merchant.name} 
@@ -95,16 +95,16 @@ const MerchantCard = ({ merchant, index }: { merchant: any; index: number }) => 
         </div>
         
         <CardContent className="p-4">
-          <div className="flex justify-between items-start mb-2">
-            <div>
-              <h3 className="font-bold text-lg tracking-tight">{merchant.name}</h3>
+          <div className="flex justify-between items-start gap-2 mb-2">
+            <div className="min-w-0">
+              <h3 className="font-bold text-lg tracking-tight truncate">{merchant.name}</h3>
               <p className="text-sm text-gray-500 flex items-center gap-1">
                 {merchant.category} 
                 <span className="inline-block w-1 h-1 rounded-full bg-gray-300 mx-1"></span> 
                 {merchant.distance}
               </p>
             </div>
-            <div className="flex items-center bg-green-50 px-2 py-1 rounded-lg text-sm text-green-700 font-medium">
+            <div className="flex items-center shrink-0 bg-green-50 px-2 py-1 rounded-lg text-sm text-green-700 font-medium">
               <i className="ri-star-fill mr-1 text-yellow-500"></i>
               {merchant.rating}
             </div>
@@ -124,7 +124,7 @@ const MerchantCard = ({ merchant, index }: { merchant: any; index: number }) => 
             <Button 
               variant="outline"
               onClick={handleViewLocation}
-              className="border border-gray-300 hover:bg-gray-100 px-3 py-2 rounded-lg"
+              className="border border-gray-300 hover:bg-gray-100 px-3 py-2 min-h-11 min-w-11 rounded-lg shrink-0" aria-label="View location"
             >
               <i className="ri-map-pin-line text-gray-600"></i>
             </Button>
@@ -196,7 +196,7 @@ function MerchantDetailPage({ merchantId }: { merchantId: string }) {
       />
       
       <div className="relative">
-        <div className="h-60 overflow-hidden">
+        <div className="h-52 sm:h-60 overflow-hidden">
           <img 
             src={merchant.image} 
             alt={merchant.name} 
@@ -221,7 +221,7 @@ function MerchantDetailPage({ merchantId }: { merchantId: string }) {
       </div>
       
       <div className="p-4">
-        <div className="flex gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-6">
           <Button className="bg-black text-white flex-1">
             <i className="ri-bank-card-line mr-1.5"></i> Pay Now
           </Button>
@@ -318,9 +318,9 @@ export default function Merchants() {
               placeholder="Search by name or category..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full py-2.5 px-4 pr-10 rounded-xl bg-white/10 text-white border-transparent placeholder:text-white/60 focus:bg-white/20 focus-visible:ring-white/30"
+              className="w-full py-2.5 px-4 pr-12 rounded-xl bg-white/10 text-white border-transparent placeholder:text-white/60 focus:bg-white/20 focus-visible:ring-white/30"
             />
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full hover:bg-white/10 transition-colors">
+            <button aria-label="Search merchants" className="absolute right-1 top-1/2 -translate-y-1/2 min-w-11 min-h-11 inline-flex items-center justify-center p-1.5 rounded-full hover:bg-white/10 transition-colors">
               <i className="ri-search-line text-white/80"></i>
             </button>
           </div>
@@ -346,7 +346,7 @@ export default function Merchants() {
       </motion.div>
 
       {/* Merchant list */}
-      <div className="p-4 space-y-4">
+      <div className="p-4 grid gap-4 md:grid-cols-2">
         {isLoading ? (
           // Loading skeleton
           Array(3).fill(0).map((_, index) => (
@@ -371,7 +371,7 @@ export default function Merchants() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-16 text-gray-500"
+            className="text-center py-16 text-gray-500 md:col-span-2"
           >
             <i className="ri-store-2-line text-5xl mb-3 text-gray-300"></i>
             <h3 className="font-medium text-lg text-gray-600 mb-1">No merchants found</h3>

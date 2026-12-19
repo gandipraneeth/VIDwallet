@@ -16,7 +16,7 @@ const TransactionTab = ({
     onClick={onClick}
     className={`flex-1 text-center py-3 px-4 ${
       active 
-        ? "border-b-2 border-primary-500 text-primary-600 font-medium" 
+        ? "border-b-2 border-blue-600 text-gray-900 font-medium" 
         : "text-gray-500"
     }`}
   >
@@ -26,10 +26,10 @@ const TransactionTab = ({
 
 // Transaction item component
 const TransactionItem = ({ transaction }: { transaction: any }) => (
-  <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-3">
+  <div className="bg-white text-gray-900 p-4 rounded-xl shadow-sm border border-gray-100 h-full">
     <div className="flex justify-between items-center">
-      <div className="flex items-center">
-        <div className={`w-10 h-10 rounded-full ${
+      <div className="flex items-center min-w-0 flex-1">
+        <div className={`w-10 h-10 shrink-0 rounded-full ${
           transaction.type === 'credit' 
             ? 'bg-green-100' 
             : 'bg-red-100'
@@ -40,12 +40,12 @@ const TransactionItem = ({ transaction }: { transaction: any }) => (
               : 'ri-arrow-up-line text-red-600'
           }`}></i>
         </div>
-        <div>
-          <h4 className="font-medium">{transaction.title}</h4>
-          <p className="text-xs text-gray-500">{transaction.date}, {transaction.time}</p>
+        <div className="min-w-0">
+          <h4 className="font-medium truncate">{transaction.title}</h4>
+          <p className="text-xs text-gray-500 break-words">{transaction.date}, {transaction.time}</p>
         </div>
       </div>
-      <div className="text-right">
+      <div className="text-right shrink-0 ml-3">
         <div className={`font-semibold ${
           transaction.type === 'credit' 
             ? 'text-green-600' 
@@ -53,13 +53,13 @@ const TransactionItem = ({ transaction }: { transaction: any }) => (
         }`}>
           {transaction.type === 'credit' ? '+' : '-'}₹{transaction.amount}
         </div>
-        <div className="text-xs text-gray-400">UPI: {transaction.upiId}</div>
+        <div className="text-xs text-gray-400 break-all">UPI: {transaction.upiId}</div>
       </div>
     </div>
     <div className="mt-3 pt-3 border-t border-gray-100">
-      <div className="flex justify-between items-center">
-        <span className="text-xs text-gray-500">{transaction.note}</span>
-        <button className="text-primary-500 text-sm font-medium flex items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
+        <span className="text-xs text-gray-500 min-w-0 break-words">{transaction.note}</span>
+        <button className="text-blue-600 text-sm font-medium flex items-center min-h-11 px-2 -mr-2 shrink-0">
           <i className={`${transaction.type === 'credit' ? 'ri-chat-1-line' : 'ri-receipt-line'} mr-1`}></i>
           {transaction.type === 'credit' ? 'Reply' : 'View Details'}
         </button>
@@ -113,9 +113,11 @@ export default function Transactions() {
           Object.entries(transactions).map(([date, txs]: [string, any]) => (
             <div key={date} className="mb-4">
               <h3 className="text-sm font-medium text-gray-500 mb-3">{date}</h3>
+              <div className="grid gap-3 md:grid-cols-2">
               {txs.map((transaction: any) => (
                 <TransactionItem key={transaction.id} transaction={transaction} />
               ))}
+              </div>
             </div>
           ))
         ) : (

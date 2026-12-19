@@ -371,25 +371,25 @@ export default function Profile() {
         <header className="bg-black text-white">
           <div className="px-4 pt-14 pb-8">
             <div className="flex items-center">
-              <Avatar className="w-20 h-20 border-4 border-white">
+              <Avatar className="w-16 h-16 sm:w-20 sm:h-20 border-4 border-white shrink-0">
                 <AvatarImage 
                   src={profile?.avatar || "https://randomuser.me/api/portraits/men/75.jpg"} 
                   alt="User Avatar" 
                 />
                 <AvatarFallback>VS</AvatarFallback>
               </Avatar>
-              <div className="ml-4 flex-1">
-                <h1 className="text-2xl font-bold">{profile?.name || "Vikram Singh"}</h1>
-                <p className="text-gray-300 flex items-center">
+              <div className="ml-4 flex-1 min-w-0">
+                <h1 className="text-xl sm:text-2xl font-bold break-words">{profile?.name || "Vikram Singh"}</h1>
+                <p className="text-gray-300 flex items-center break-all">
                   <i className="ri-at-line mr-1 text-xs"></i>
                   {profile?.upiId || "vikram@vididigi"}
                 </p>
               </div>
-              <button className="bg-gray-100 p-2 rounded-full hover:bg-gray-200 transition-colors">
+              <button aria-label="Edit profile" className="bg-gray-100 p-2 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full hover:bg-gray-200 transition-colors shrink-0">
                 <i className="ri-edit-line text-gray-600"></i>
               </button>
             </div>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-2 sm:gap-3">
               <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-600 text-white border-none py-1.5 hover:from-yellow-500 hover:to-yellow-700">
                 <i className="ri-verified-badge-fill mr-1"></i>
                 VID Prime Member
@@ -402,7 +402,7 @@ export default function Profile() {
               
               <Dialog>
                 <DialogTrigger asChild>
-                  <div className="inline-flex items-center rounded-full border border-gray-300 bg-gray-100 px-2.5 py-0.5 text-xs font-semibold transition-colors hover:bg-gray-200 focus:outline-none text-gray-700 cursor-pointer">
+                  <div className="inline-flex min-h-11 items-center rounded-full border border-gray-300 bg-gray-100 px-3 py-1 text-xs font-semibold transition-colors hover:bg-gray-200 focus:outline-none text-gray-700 cursor-pointer">
                     <i className="ri-qr-code-line mr-1 text-amber-500"></i>
                     My QR Code
                   </div>
@@ -417,7 +417,7 @@ export default function Profile() {
                         width="200" 
                         height="200" 
                         viewBox="0 0 200 200" 
-                        className="mx-auto"
+                        className="mx-auto max-w-full h-auto"
                       >
                         <rect width="200" height="200" fill="white" />
                         <g fill="black">

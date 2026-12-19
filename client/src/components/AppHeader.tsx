@@ -51,20 +51,20 @@ export default function AppHeader({
       {showBackButton ? (
         <div className="p-4 flex items-center">
           <button 
-            className={`mr-3 p-2 rounded-full transition-colors focus:outline-none focus:ring-2 ${bgColor === "bg-black" ? "hover:bg-gray-800 focus:ring-gray-600" : "hover:bg-gray-100 focus:ring-gray-200"}`} 
+            className={`mr-3 p-2 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full transition-colors focus:outline-none focus:ring-2 ${bgColor === "bg-black" ? "hover:bg-gray-800 focus:ring-gray-600" : "hover:bg-gray-100 focus:ring-gray-200"}`} 
             onClick={onBack}
             aria-label="Go back"
           >
             <i className="ri-arrow-left-line text-xl"></i>
           </button>
-          <h1 className="text-lg font-bold tracking-tight">{title}</h1>
+          <h1 className="text-lg font-bold tracking-tight min-w-0 truncate">{title}</h1>
         </div>
       ) : showCitySelector ? (
         <div className="px-4 pt-14 pb-4">
           <div className="flex items-center justify-between">
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <DropdownMenu>
-                <DropdownMenuTrigger className={`flex items-center space-x-1.5 py-1.5 px-3 rounded-full ${bgColor === "bg-black" ? "bg-gray-800 hover:bg-gray-700" : "bg-gray-100 hover:bg-gray-200"} transition-colors`}>
+                <DropdownMenuTrigger className={`flex items-center space-x-1.5 min-h-11 py-2 px-3 rounded-full ${bgColor === "bg-black" ? "bg-gray-800 hover:bg-gray-700" : "bg-gray-100 hover:bg-gray-200"} transition-colors`}>
                   <i className={`ri-map-pin-line text-sm ${bgColor === "bg-black" ? "text-gray-300" : "text-gray-700"}`}></i>
                   <span className={`text-sm font-medium ${bgColor === "bg-black" ? "text-gray-200" : "text-gray-800"}`}>New York, NY</span>
                   <i className={`ri-arrow-down-s-line text-sm ${bgColor === "bg-black" ? "text-gray-400" : "text-gray-500"}`}></i>
@@ -90,7 +90,7 @@ export default function AppHeader({
               </DropdownMenu>
             </div>
             
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <div className={`text-sm ${bgColor === "bg-black" ? "text-gray-300" : "text-gray-500"}`}>{formattedTime}</div>
               
               <div className="relative">
@@ -98,7 +98,7 @@ export default function AppHeader({
               </div>
               
               <div className="cursor-pointer" onClick={() => setLocation("/profile")}>
-                <Avatar className="h-8 w-8 border-2 border-gray-200 hover:border-sovereign-gold transition-colors">
+                <Avatar className="h-11 w-11 border-2 border-gray-200 hover:border-sovereign-gold transition-colors">
                   <AvatarImage src="https://randomuser.me/api/portraits/men/75.jpg" alt="John Doe" />
                   <AvatarFallback>JD</AvatarFallback>
                 </Avatar>

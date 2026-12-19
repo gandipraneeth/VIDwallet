@@ -91,26 +91,26 @@ const ContactItem = ({ contact, onSend, onTransfer }: {
   };
 
   return (
-    <div className="flex items-center p-3 bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="flex flex-wrap items-center gap-y-3 p-3 bg-white rounded-xl shadow-sm border border-gray-100">
       <div className="w-12 h-12 rounded-full bg-gray-200 flex-shrink-0 overflow-hidden">
         <img src={contact.avatar} alt={contact.name} className="w-full h-full object-cover" />
       </div>
-      <div className="ml-3 flex-1">
-        <h4 className="font-semibold text-gray-900 text-base">{contact.name}</h4>
-        <p className="text-sm font-medium text-gray-600">{contact.upiId}</p>
+      <div className="ml-3 flex-1 min-w-[8rem]">
+        <h4 className="font-semibold text-gray-900 text-base break-words">{contact.name}</h4>
+        <p className="text-sm font-medium text-gray-600 break-all">{contact.upiId}</p>
       </div>
       <div className="flex items-center space-x-2">
         <motion.button 
           whileTap={{ scale: 0.95 }}
           onClick={handleQuickSend}
-          className="px-4 py-1.5 rounded-full bg-green-100 text-green-600 text-sm font-semibold shadow-sm"
+          className="px-4 py-2 min-h-11 whitespace-nowrap rounded-full bg-green-100 text-green-600 text-sm font-semibold shadow-sm"
         >
           Quick Send
         </motion.button>
         <motion.button 
           whileTap={{ scale: 0.95 }}
           onClick={onSend}
-          className="w-11 h-11 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shadow-sm"
+          className="w-11 h-11 shrink-0 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center shadow-sm" aria-label={`Send money to ${contact.name}`}
         >
           <i className="ri-send-plane-line text-xl"></i>
         </motion.button>
@@ -231,7 +231,7 @@ export default function Transfer() {
 
       {/* Transfer Options */}
       <div className="p-4">
-        <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {transferOptions.map((option, index) => (
             <TransferOption
               key={index}
@@ -245,7 +245,7 @@ export default function Transfer() {
 
         <h3 className="font-bold text-lg mb-4">Recent Contacts</h3>
         
-        <div className="space-y-4">
+        <div className="grid gap-4 md:grid-cols-2">
           {recentContacts.length > 0 ? (
             recentContacts.map((contact: Contact) => (
               <ContactItem

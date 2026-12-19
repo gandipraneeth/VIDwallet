@@ -116,7 +116,7 @@ export default function Register() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="flex flex-col min-h-screen min-h-dvh bg-gradient-to-b from-gray-50 to-white">
       <div className="flex-1 flex flex-col justify-center px-6 py-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -310,7 +310,7 @@ export default function Register() {
               Already have an account?{" "}
               <a
                 href="/auth/login"
-                className="font-medium text-blue-600 hover:text-blue-800"
+                className="font-medium text-blue-600 hover:text-blue-800 inline-flex min-h-11 items-center px-1"
                 onClick={(e) => {
                   e.preventDefault();
                   setLocation("/auth/login");

@@ -141,14 +141,38 @@ html.dark {
     text-rendering: optimizeSpeed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Comfortable touch targets / no double-tap zoom delay on controls */
+  button, a, [role="button"], input, select, textarea, label {
+    touch-action: manipulation;
+  }
+
+  /* Momentum touch scrolling for horizontal rails and scroll areas */
+  .overflow-x-auto, .overflow-y-auto, .overflow-auto {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Bottom navigation safe-area padding (notched phones) */
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* Media never forces horizontal overflow */
+  img, video, svg, canvas {
+    max-width: 100%;
   }
   
   /* Optimize transition performance */
   .animate-fast-transition {
-    will-change: opacity, transform;
-    backface-visibility: hidden;
-    perspective: 1000px;
-    transform: translateZ(0);
+    /* No transform/will-change:transform here: either would make this
+       wrapper the containing block for fixed-position descendants
+       (modals), pinning them to the page instead of the viewport. */
+    will-change: opacity;
   }
   
   /* Create content-visibility for better rendering performance */
@@ -169,9 +193,7 @@ html.dark {
   
   /* Smoother animation that doesn't cause repaints during navigation */
   .page-transition-wrapper {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    perspective: 1000;
+    /* Intentionally no transform/perspective: see .animate-fast-transition. */
   }
   
   /* Accessibility: High Contrast Mode */

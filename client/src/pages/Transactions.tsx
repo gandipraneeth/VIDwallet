@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import AppHeader from "@/components/AppHeader";
+import { formatUSD } from "@/lib/utils";
 
 // Transaction tab component
 const TransactionTab = ({ 
@@ -51,7 +52,7 @@ const TransactionItem = ({ transaction }: { transaction: any }) => (
             ? 'text-green-600' 
             : 'text-red-600'
         }`}>
-          {transaction.type === 'credit' ? '+' : '-'}₹{transaction.amount}
+          {transaction.type === 'credit' ? '+' : '-'}{formatUSD(Math.abs(Number(transaction.amount) || 0))}
         </div>
         <div className="text-xs text-gray-400 break-all">UPI: {transaction.upiId}</div>
       </div>

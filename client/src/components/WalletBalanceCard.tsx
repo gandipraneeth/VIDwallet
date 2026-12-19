@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
+import { formatUSD } from "@/lib/utils";
 
 type WalletBalanceCardProps = {
   balance: number;
@@ -48,15 +49,7 @@ export default function WalletBalanceCard({
     enabled: showTransactions,
   });
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      maximumFractionDigits: 2,
-    })
-      .format(amount)
-      .trim();
-  };
+  const formatCurrency = formatUSD;
 
   // Mini transaction item component
   const MiniTransactionItem = ({ transaction }: { transaction: Transaction }) => (
@@ -83,7 +76,7 @@ export default function WalletBalanceCard({
           ? 'text-royal-emerald' 
           : 'text-ruby-signal'
       }`}>
-        {transaction.type === 'credit' ? '+' : '-'}${transaction.amount}
+        {transaction.type === 'credit' ? '+' : '-'}{formatUSD(Math.abs(Number(transaction.amount) || 0))}
       </div>
     </div>
   );

@@ -29,7 +29,14 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey[0] as string, {
+    // Transaction list queries carry their Money In/Out filter as
+    // queryKey[1] ("in" | "out" | "all"); forward it to the API, which
+    // filters server-side via ?filter=. "all" stays unfiltered.
+    let url = queryKey[0] as string;
+    if (url === "/api/transactions" && (queryKey[1] === "in" || queryKey[1] === "out")) {
+      url = `${url}?filter=${queryKey[1]}`;
+    }
+    const res = await fetch(url, {
       credentials: "include",
     });
 

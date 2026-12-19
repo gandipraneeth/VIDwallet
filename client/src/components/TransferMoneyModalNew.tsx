@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -58,6 +59,16 @@ export default function TransferMoneyModalNew({
       document.body.style.overflow = "auto";
     };
   }, [isOpen, contact]);
+
+  // Escape closes the sheet.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
   
   const handleBack = () => {
     // Go back to the previous step or close if on initial step
@@ -205,20 +216,41 @@ export default function TransferMoneyModalNew({
     return null;
   }
   
-  return (
-    <div className="fixed inset-0 bg-black/50 z-[60] flex items-end justify-center">
-      <div className="bg-white text-gray-900 rounded-t-2xl max-w-md w-full max-h-[92vh] max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom duration-300">
+  // Portal to <body> so the sheet escapes the page-transition stacking
+  // context and always paints above the fixed bottom navigation.
+  // Bottom padding keeps the sheet (and its Pay Now button) clear of
+  // the nav; the sheet itself scrolls when content is taller.
+  return createPortal(
+    <div
+      className="fixed inset-0 bg-black/50 z-[60] flex items-end justify-center px-3 pt-6 pb-[88px]"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Transfer Money"
+        className="bg-white text-gray-900 rounded-2xl max-w-md w-full max-h-full overflow-y-auto animate-in slide-in-from-bottom duration-300"
+      >
         <div className="p-4 border-b border-gray-200 flex justify-between items-center">
           <div className="flex items-center">
-            <button 
-              onClick={handleBack} 
-              className="mr-3 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors shadow-sm"
+            <button
+              type="button"
+              aria-label="Back"
+              onClick={handleBack}
+              className="mr-3 min-h-11 min-w-11 inline-flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors shadow-sm"
             >
               <i className="ri-arrow-left-line text-2xl text-gray-800"></i>
             </button>
             <h3 className="text-xl font-bold text-gray-900">Transfer Money</h3>
           </div>
-          <button onClick={onClose}>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+          >
             <i className="ri-close-line text-2xl"></i>
           </button>
         </div>
@@ -361,6 +393,7 @@ export default function TransferMoneyModalNew({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

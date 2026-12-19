@@ -1,4 +1,12 @@
-import { db } from './server/db';
+import { db, hasDatabase } from './server/db';
+
+if (!hasDatabase) {
+  console.error(
+    'DATABASE_URL is not set — nothing to reset. ' +
+      'Set DATABASE_URL (see .env.example) to reset a real PostgreSQL database.',
+  );
+  process.exit(1);
+}
 import {
   users,
   contacts,

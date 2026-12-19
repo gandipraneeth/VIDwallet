@@ -1,0 +1,619 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default light theme */
+html {
+  @apply light;
+}
+
+:root {
+  /* Royal Reserve Color Palette - Enhanced */
+  --midnight-onyx: #0A1022; /* Darker for more richness */
+  --imperial-indigo: #2E2E8A; /* More saturated */
+  --platinum-pearl: #F9FAFB; /* Slightly warmer */
+  --sovereign-gold: #F7A513; /* More vibrant gold */
+  --electric-azure: #2F82F6; /* Richer blue */
+  --royal-emerald: #0CA678; /* More sophisticated green */
+  --carbon-gray: #2A3441; /* Richer gray */
+  --steel-mist: #6E7B8C; /* Warmer gray */
+  --ruby-signal: #E63946; /* More elegant red */
+  --regal-purple: #6D28D9; /* New accent color */
+  --sapphire-blue: #1E40AF; /* New accent color */
+  
+  /* Extend with opacity variants */
+  --carbon-gray-90: rgba(42, 52, 65, 0.9);
+  --carbon-gray-60: rgba(42, 52, 65, 0.6);
+  --carbon-gray-30: rgba(42, 52, 65, 0.3);
+  --carbon-gray-15: rgba(42, 52, 65, 0.15);
+  --steel-mist-60: rgba(110, 123, 140, 0.6);
+  --steel-mist-30: rgba(110, 123, 140, 0.3);
+  --steel-mist-20: rgba(110, 123, 140, 0.2);
+  --steel-mist-10: rgba(110, 123, 140, 0.1);
+  --sovereign-gold-20: rgba(247, 165, 19, 0.2);
+  --sovereign-gold-10: rgba(247, 165, 19, 0.1);
+  --imperial-indigo-30: rgba(46, 46, 138, 0.3);
+  
+  /* Override Shadcn UI theme variables with our palette */
+  --background: var(--midnight-onyx);
+  --foreground: var(--platinum-pearl);
+  
+  --card: var(--carbon-gray);
+  --card-foreground: var(--platinum-pearl);
+  
+  --popover: var(--carbon-gray);
+  --popover-foreground: var(--platinum-pearl);
+  
+  --primary: var(--imperial-indigo);
+  --primary-foreground: var(--platinum-pearl);
+  
+  --secondary: var(--carbon-gray);
+  --secondary-foreground: var(--platinum-pearl);
+  
+  --muted: var(--carbon-gray);
+  --muted-foreground: var(--steel-mist);
+  
+  --accent: var(--sovereign-gold);
+  --accent-foreground: var(--midnight-onyx);
+  
+  --destructive: var(--ruby-signal);
+  --destructive-foreground: var(--platinum-pearl);
+  
+  --success: var(--royal-emerald);
+  --info: var(--electric-azure);
+  --warning: var(--sovereign-gold);
+  --error: var(--ruby-signal);
+  
+  --border: var(--carbon-gray);
+  --input: var(--carbon-gray);
+  --ring: var(--electric-azure);
+  
+  --radius: 0.8rem;
+}
+
+/* Light mode variables */
+.light {
+  /* Light Royal Reserve Color Palette */
+  --midnight-onyx: #FFFFFF; /* Background in light mode */
+  --imperial-indigo: #4F46E5; /* More vibrant in light mode */
+  --platinum-pearl: #1F2937; /* Dark text for light mode */
+  --carbon-gray: #F3F4F6; /* Light gray for containers */
+  --steel-mist: #6B7280; /* Muted text */
+  
+  /* Override Shadcn UI theme variables with our light palette */
+  --background: #FFFFFF;
+  --foreground: #1F2937;
+  
+  --card: #F9FAFB;
+  --card-foreground: #1F2937;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #1F2937;
+  
+  --primary: #4F46E5;
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #F3F4F6;
+  --secondary-foreground: #1F2937;
+  
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  
+  --accent: var(--sovereign-gold);
+  --accent-foreground: #1F2937;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #4F46E5;
+  
+  /* Update opacity variants for light mode */
+  --carbon-gray-90: rgba(243, 244, 246, 0.9);
+  --carbon-gray-60: rgba(243, 244, 246, 0.6);
+  --carbon-gray-30: rgba(243, 244, 246, 0.3);
+  --carbon-gray-15: rgba(243, 244, 246, 0.15);
+  --steel-mist-60: rgba(107, 114, 128, 0.6);
+  --steel-mist-30: rgba(107, 114, 128, 0.3);
+  --steel-mist-20: rgba(107, 114, 128, 0.2);
+  --steel-mist-10: rgba(107, 114, 128, 0.1);
+}
+
+/* Direct selector styles for debugging */
+html.light {
+  background-color: white;
+  color: #1F2937;
+}
+
+html.dark {
+  background-color: #0A1022;
+  color: #F9FAFB;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Optimize transition performance */
+  .animate-fast-transition {
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    transform: translateZ(0);
+  }
+  
+  /* Create content-visibility for better rendering performance */
+  .content-visibility-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+  }
+  
+  /* Add smooth scrolling but only on non-auto-scrolling elements */
+  html:not(.auto-scroll) {
+    scroll-behavior: smooth;
+  }
+  
+  /* Image rendering optimization for better performance */
+  img {
+    image-rendering: auto;
+  }
+  
+  /* Smoother animation that doesn't cause repaints during navigation */
+  .page-transition-wrapper {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000;
+  }
+  
+  /* Accessibility: High Contrast Mode */
+  html.high-contrast {
+    --background: #000000;
+    --foreground: #ffffff;
+    --primary: #ffcc00;
+    --primary-foreground: #000000;
+    --secondary: #ffffff;
+    --secondary-foreground: #000000;
+    --muted: #333333;
+    --muted-foreground: #ffffff;
+    --accent: #ffcc00;
+    --accent-foreground: #000000;
+    --card: #111111;
+    --card-foreground: #ffffff;
+    --border: #ffffff;
+    --input: #333333;
+  }
+  
+  html.high-contrast .bg-white {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+  }
+  
+  html.high-contrast button {
+    border: 2px solid #ffffff;
+  }
+  
+  html.high-contrast a, 
+  html.high-contrast button, 
+  html.high-contrast .interactive {
+    outline: 2px solid transparent;
+  }
+  
+  html.high-contrast a:focus, 
+  html.high-contrast button:focus, 
+  html.high-contrast .interactive:focus {
+    outline: 2px solid #ffcc00;
+  }
+  
+  /* Accessibility: Reduced Motion */
+  html.reduced-motion * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Add preloading hints */
+@layer utilities {
+  .preload-hint {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+  
+  /* Optimize paint operation */
+  .optimize-paint {
+    will-change: opacity, transform;
+    transform: translateZ(0);
+  }
+  
+  /* Instant appearing elements with no fade-in */
+  .appear-instantly {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  
+  /* Premium Animation Effects */
+@keyframes premium-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(247, 165, 19, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(247, 165, 19, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(247, 165, 19, 0);
+  }
+}
+
+@keyframes premium-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(247, 165, 19, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(247, 165, 19, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(247, 165, 19, 0.5);
+  }
+}
+
+@keyframes premium-shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-premium-pulse {
+  animation: premium-pulse 2s infinite;
+}
+
+.animate-premium-glow {
+  animation: premium-glow 3s infinite;
+}
+
+.premium-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: premium-shimmer 3s infinite;
+  background-size: 200% 100%;
+}
+
+/* Custom Scrollbar for Royal Reserve Theme */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--carbon-gray-30);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--steel-mist);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--sovereign-gold);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera, but keep functionality */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* For Firefox */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+/* For IE and Edge */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+}
+
+/* Royal Reserve Custom Color Utilities */
+  .bg-midnight-onyx { background-color: var(--midnight-onyx); }
+  .bg-imperial-indigo { background-color: var(--imperial-indigo); }
+  .bg-platinum-pearl { background-color: var(--platinum-pearl); }
+  .bg-sovereign-gold { background-color: var(--sovereign-gold); }
+  .bg-electric-azure { background-color: var(--electric-azure); }
+  .bg-royal-emerald { background-color: var(--royal-emerald); }
+  .bg-carbon-gray { background-color: var(--carbon-gray); }
+  .bg-carbon-gray-60 { background-color: var(--carbon-gray-60); }
+  .bg-carbon-gray-30 { background-color: var(--carbon-gray-30); }
+  .bg-steel-mist { background-color: var(--steel-mist); }
+  .bg-ruby-signal { background-color: var(--ruby-signal); }
+  
+  .text-midnight-onyx { color: var(--midnight-onyx); }
+  .text-imperial-indigo { color: var(--imperial-indigo); }
+  .text-platinum-pearl { color: var(--platinum-pearl); }
+  .text-sovereign-gold { color: var(--sovereign-gold); }
+  .text-electric-azure { color: var(--electric-azure); }
+  .text-royal-emerald { color: var(--royal-emerald); }
+  .text-carbon-gray { color: var(--carbon-gray); }
+  .text-steel-mist { color: var(--steel-mist); }
+  .text-ruby-signal { color: var(--ruby-signal); }
+  
+  .border-midnight-onyx { border-color: var(--midnight-onyx); }
+  .border-imperial-indigo { border-color: var(--imperial-indigo); }
+  .border-platinum-pearl { border-color: var(--platinum-pearl); }
+  .border-sovereign-gold { border-color: var(--sovereign-gold); }
+  .border-electric-azure { border-color: var(--electric-azure); }
+  .border-royal-emerald { border-color: var(--royal-emerald); }
+  .border-carbon-gray { border-color: var(--carbon-gray); }
+  .border-steel-mist { border-color: var(--steel-mist); }
+  .border-steel-mist-20 { border-color: var(--steel-mist-20); }
+  .border-ruby-signal { border-color: var(--ruby-signal); }
+  
+  /* Premium Gradient Backgrounds */
+  .bg-imperial-gradient {
+    background: linear-gradient(135deg, var(--imperial-indigo), var(--electric-azure));
+  }
+  
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, var(--sovereign-gold), #FBBF24);
+  }
+  
+  .bg-premium-dark-gradient {
+    background: linear-gradient(135deg, var(--midnight-onyx), var(--carbon-gray));
+  }
+  
+  .bg-success-gradient {
+    background: linear-gradient(135deg, var(--electric-azure), var(--royal-emerald));
+  }
+  
+  /* Premium Card Styles */
+  .premium-card {
+    background-color: var(--carbon-gray);
+    background-image: 
+      radial-gradient(circle at 100% 0%, var(--carbon-gray-60) 0%, transparent 45%),
+      linear-gradient(to bottom right, var(--carbon-gray), var(--carbon-gray-90));
+    border: 1px solid rgba(110, 123, 140, 0.3);
+    box-shadow: 
+      0 10px 30px -5px rgba(0, 0, 0, 0.3),
+      0 1px 3px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius);
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.1), 
+      transparent);
+  }
+  
+  .premium-card-highlight {
+    background: linear-gradient(135deg, var(--imperial-indigo), var(--sapphire-blue));
+    border: 1px solid rgba(46, 46, 138, 0.4);
+    box-shadow: 
+      0 20px 40px -10px rgba(0, 0, 0, 0.4),
+      0 1px 3px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .premium-card-highlight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.2), 
+      transparent);
+  }
+  
+  /* Gold card for special components */
+  .premium-card-gold {
+    background: linear-gradient(145deg, #DCB14A, var(--sovereign-gold));
+    border: 1px solid rgba(247, 165, 19, 0.5);
+    box-shadow: 
+      0 15px 35px -10px rgba(247, 165, 19, 0.3),
+      0 1px 3px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    color: var(--midnight-onyx);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .premium-card-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.4), 
+      transparent);
+  }
+  
+  /* Glass effect card */
+  .premium-card-glass {
+    background: rgba(42, 52, 65, 0.7);
+    border: 1px solid rgba(110, 123, 140, 0.15);
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+  }
+  
+  /* Premium Button Styles */
+  .btn-primary-gold {
+    background: linear-gradient(to right, #F7A513, #F7CB45);
+    color: var(--midnight-onyx);
+    font-weight: 600;
+    border-radius: var(--radius);
+    box-shadow: 
+      0 4px 15px -3px rgba(247, 165, 19, 0.35),
+      0 1px 2px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(247, 165, 19, 0.4);
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .btn-primary-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.6), 
+      transparent);
+  }
+  
+  .btn-primary-gold:hover {
+    background: linear-gradient(to right, #F7A513, #EDAE20);
+    box-shadow: 
+      0 6px 20px -4px rgba(247, 165, 19, 0.5),
+      0 2px 4px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+  }
+  
+  .btn-primary-gold:active {
+    transform: translateY(0);
+    box-shadow: 
+      0 2px 8px -2px rgba(247, 165, 19, 0.4),
+      0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .btn-secondary-azure {
+    background: linear-gradient(to right, #2F82F6, #3D93F3);
+    color: var(--platinum-pearl);
+    font-weight: 600;
+    border-radius: var(--radius);
+    box-shadow: 
+      0 4px 15px -3px rgba(47, 130, 246, 0.35),
+      0 1px 2px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(47, 130, 246, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-secondary-azure::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.3), 
+      transparent);
+  }
+  
+  .btn-secondary-azure:hover {
+    background: linear-gradient(to right, #2A7AEA, #3685E5);
+    box-shadow: 
+      0 6px 20px -4px rgba(47, 130, 246, 0.5),
+      0 2px 4px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+  
+  .btn-secondary-azure:active {
+    transform: translateY(0);
+    box-shadow: 
+      0 2px 8px -2px rgba(47, 130, 246, 0.4),
+      0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Glass button style */
+  .btn-glass {
+    background: rgba(110, 123, 140, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+      0 4px 12px -2px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    color: var(--platinum-pearl);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-glass:hover {
+    background: rgba(110, 123, 140, 0.35);
+    box-shadow: 
+      0 6px 15px -3px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  /* Outline premium button */
+  .btn-premium-outline {
+    background: transparent;
+    border: 1.5px solid var(--sovereign-gold);
+    color: var(--sovereign-gold);
+    box-shadow: 0 4px 12px -4px rgba(247, 165, 19, 0.25);
+    transition: all 0.2s ease;
+    font-weight: 600;
+  }
+  
+  .btn-premium-outline:hover {
+    background: rgba(247, 165, 19, 0.1);
+    border-color: #F7CB45;
+    color: #F7CB45;
+    box-shadow: 0 6px 15px -5px rgba(247, 165, 19, 0.35);
+    transform: translateY(-1px);
+  }
+}
